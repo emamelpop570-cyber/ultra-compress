@@ -1,0 +1,34 @@
+تعديلات اتعملت على الكود اللي جالك، بعد ما شغّلته عندي:
+
+1) src/main/ipc.ts
+   shell:openFolder كان بيرجع void في حالة الملف، والأنواع مش متطابقة.
+   اتصلح: بيرجع نص فاضي بعد showItemInFolder، والدالة بقت async.
+
+2) src/main/services/settings.ts
+   loadSettings كان بياخد خطأ TypeScript لأن cache ممكن يكون null.
+   اتصلح بمتغير وسيط next وبعدين تسجيله في cache.
+
+3) AV1
+   الكود كان بيستخدم libsvtav1، والنسخة اللي بتيجي مع ffmpeg-static مفيهاش libsvtav1.
+   اتصلح: libaom-av1 مع -cpu-used 6 -row-mt 1 -b:v 0، وشيلنا -preset من getPresetArgs للـ av1
+   (libaom مش بياخد preset).
+
+4) build/icon.ico
+   كان نص مش أيقونة حقيقية. اتعملت أيقونة 256x256 حقيقية (ومعاها icon.png).
+
+النتيجة بعد التعديلات:
+- npx tsc --noEmit: بيعدي من غير أخطاء
+- 31 اختبار وحدة: كلهم ناجحين
+- npm run build: بيبني main و preload و renderer
+- الترميز اشتغل فعليًا على فيديو تجربة: h264 و h265 و av1 كلهم طلعوا ملفات أصغر
+
+5) src/main/ipc.ts (اتصلح بعد ما شغّلت البرنامج وجربت أضغط فيديو)
+   video:start و file:start كانوا بيرفضوا يشتغلوا لو فولدر الحفظ مش موجود،
+   وبيطلع خطأ Output directory does not exist. الفولدر الافتراضي Videos\UltraCompress
+   مش موجود على أي جهاز جديد، فالبرنامج كان هيرفض أول ضغطة.
+   اتصلح: بينشئ الفولدر لوحده قبل ما يبدأ.
+
+نتيجة التجربة الفعلية بعد التعديل:
+- فتحت البرنامج، اخترت فيديو 2.79 ميجا، ضغطت Start Compression
+- خلص في 3 ثواني، الحجم بقى 1.55 ميجا، توفير 44.4%، والملف اتحفظ في Videos\UltraCompress
+- مفيش أي إيرور في اللوج

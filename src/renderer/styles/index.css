@@ -1,0 +1,36 @@
+/* No remote @import: the app is offline-only and its CSP allows no remote origin.
+   The UI uses the platform's own UI font (Inter / Segoe UI / system-ui) instead. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-200 border border-white/5 rounded-xl p-5;
+  }
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-hover text-white;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-300 hover:bg-bg-300/80 text-gray-200 border border-white/5;
+  }
+  .input {
+    @apply bg-bg-300 border border-white/5 rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-accent/50 w-full;
+  }
+  .label {
+    @apply text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5 block;
+  }
+}
